@@ -103,7 +103,7 @@ opus_int32 test_dec_api(void)
    for(c=0;c<4;c++)
    {
       i=opus_decoder_get_size(c);
-      if(((c==1||c==2)&&(i<=2048||i>1<<16))||((c!=1&&c!=2)&&i!=0))test_failed();
+      if(((c==1||c==2)&&(i<=2048||i>1<<18))||((c!=1&&c!=2)&&i!=0))test_failed();
       fprintf(stdout,"    opus_decoder_get_size(%d)=%d ...............%s OK.\n",c,i,i>0?"":"....");
       cfgs++;
    }
@@ -114,7 +114,11 @@ opus_int32 test_dec_api(void)
       for(i=-7;i<=96000;i++)
       {
          int fs;
-         if((i==8000||i==12000||i==16000||i==24000||i==48000)&&(c==1||c==2))continue;
+         if((i==8000||i==12000||i==16000||i==24000||i==48000
+#ifdef ENABLE_QEXT
+               ||i==96000
+#endif
+               )&&(c==1||c==2))continue;
          switch(i)
          {
            case(-5):fs=-8000;break;
@@ -130,7 +134,7 @@ opus_int32 test_dec_api(void)
          dec = opus_decoder_create(fs, c, 0);
          if(dec!=NULL)test_failed();
          cfgs++;
-         dec=malloc(opus_decoder_get_size(2));
+         dec=(OpusDecoder*)malloc(opus_decoder_get_size(2));
          if(dec==NULL)test_failed();
          err = opus_decoder_init(dec,fs,c);
          if(err!=OPUS_BAD_ARG)test_failed();
@@ -237,7 +241,7 @@ opus_int32 test_dec_api(void)
    fprintf(stdout,"    OPUS_GET_GAIN ................................ OK.\n");
 
    /*Reset the decoder*/
-   dec2=malloc(opus_decoder_get_size(2));
+   dec2=(OpusDecoder*)malloc(opus_decoder_get_size(2));
    memcpy(dec2,dec,opus_decoder_get_size(2));
    if(opus_decoder_ctl(dec, OPUS_RESET_STATE)!=OPUS_OK)test_failed();
    if(memcmp(dec2,dec,opus_decoder_get_size(2))==0)test_failed();
@@ -367,7 +371,7 @@ opus_int32 test_msdec_api(void)
       for(b=-1;b<4;b++)
       {
          i=opus_multistream_decoder_get_size(a,b);
-         if(((a>0&&b<=a&&b>=0)&&(i<=2048||i>((1<<16)*a)))||((a<1||b>a||b<0)&&i!=0))test_failed();
+         if(((a>0&&b<=a&&b>=0)&&(i<=2048||i>((1<<18)*a)))||((a<1||b>a||b<0)&&i!=0))test_failed();
          fprintf(stdout,"    opus_multistream_decoder_get_size(%2d,%2d)=%d %sOK.\n",a,b,i,i>0?"":"... ");
          cfgs++;
       }
@@ -379,7 +383,11 @@ opus_int32 test_msdec_api(void)
       for(i=-7;i<=96000;i++)
       {
          int fs;
-         if((i==8000||i==12000||i==16000||i==24000||i==48000)&&(c==1||c==2))continue;
+         if((i==8000||i==12000||i==16000||i==24000||i==48000
+#ifdef ENABLE_QEXT
+               ||i==96000
+#endif
+               )&&(c==1||c==2))continue;
          switch(i)
          {
            case(-5):fs=-8000;break;
@@ -395,7 +403,7 @@ opus_int32 test_msdec_api(void)
          dec = opus_multistream_decoder_create(fs, c, 1, c-1, mapping, 0);
          if(dec!=NULL)test_failed();
          cfgs++;
-         dec=malloc(opus_multistream_decoder_get_size(1,1));
+         dec=(OpusMSDecoder*)malloc(opus_multistream_decoder_get_size(1,1));
          if(dec==NULL)test_failed();
          err = opus_multistream_decoder_init(dec,fs,c,1,c-1, mapping);
          if(err!=OPUS_BAD_ARG)test_failed();
@@ -1081,7 +1089,7 @@ opus_int32 test_enc_api(void)
    for(c=0;c<4;c++)
    {
       i=opus_encoder_get_size(c);
-      if(((c==1||c==2)&&(i<=2048||i>1<<17))||((c!=1&&c!=2)&&i!=0))test_failed();
+      if(((c==1||c==2)&&(i<=2048||i>1<<18))||((c!=1&&c!=2)&&i!=0))test_failed();
       fprintf(stdout,"    opus_encoder_get_size(%d)=%d ...............%s OK.\n",c,i,i>0?"":"....");
       cfgs++;
    }
@@ -1092,7 +1100,11 @@ opus_int32 test_enc_api(void)
       for(i=-7;i<=96000;i++)
       {
          int fs;
-         if((i==8000||i==12000||i==16000||i==24000||i==48000)&&(c==1||c==2))continue;
+         if((i==8000||i==12000||i==16000||i==24000||i==48000
+#ifdef ENABLE_QEXT
+               ||i==96000
+#endif
+               )&&(c==1||c==2))continue;
          switch(i)
          {
            case(-5):fs=-8000;break;
@@ -1109,7 +1121,7 @@ opus_int32 test_enc_api(void)
          if(enc!=NULL)test_failed();
          cfgs++;
          opus_encoder_destroy(enc);
-         enc=malloc(opus_encoder_get_size(2));
+         enc=(OpusEncoder*)malloc(opus_encoder_get_size(2));
          if(enc==NULL)test_failed();
          err = opus_encoder_init(enc, fs, c, OPUS_APPLICATION_VOIP);
          if(err!=OPUS_BAD_ARG)test_failed();
@@ -1196,7 +1208,7 @@ opus_int32 test_enc_api(void)
    cfgs++;
    VG_UNDEF(&i,sizeof(i));
    if(opus_encoder_ctl(enc,OPUS_GET_BITRATE(&i))!=OPUS_OK)test_failed();
-   if(i>700000||i<256000)test_failed();
+   if(i>1700000||i<256000)test_failed();
    cfgs++;
    CHECK_SETGET(OPUS_SET_BITRATE(i),OPUS_GET_BITRATE(&i),-12345,0,
      500,256000,
@@ -1298,7 +1310,7 @@ opus_int32 test_enc_api(void)
    err=opus_encoder_ctl(enc,OPUS_GET_INBAND_FEC(null_int_ptr));
    if(err!=OPUS_BAD_ARG)test_failed();
    cfgs++;
-   CHECK_SETGET(OPUS_SET_INBAND_FEC(i),OPUS_GET_INBAND_FEC(&i),-1,2,
+   CHECK_SETGET(OPUS_SET_INBAND_FEC(i),OPUS_GET_INBAND_FEC(&i),-1,3,
      1,0,
      "    OPUS_SET_INBAND_FEC .......................... OK.\n",
      "    OPUS_GET_INBAND_FEC .......................... OK.\n")
@@ -1451,10 +1463,10 @@ int test_repacketizer_api(void)
    fprintf(stdout,"\n  Repacketizer tests\n");
    fprintf(stdout,"  ---------------------------------------------------\n");
 
-   packet=malloc(max_out);
+   packet=(unsigned char *)malloc(max_out);
    if(packet==NULL)test_failed();
    memset(packet,0,max_out);
-   po=malloc(max_out+256);
+   po=(unsigned char *)malloc(max_out+256);
    if(po==NULL)test_failed();
 
    i=opus_repacketizer_get_size();
@@ -1462,7 +1474,7 @@ int test_repacketizer_api(void)
    cfgs++;
    fprintf(stdout,"    opus_repacketizer_get_size()=%d ............. OK.\n",i);
 
-   rp=malloc(i);
+   rp=(OpusRepacketizer*)malloc(i);
    rp=opus_repacketizer_init(rp);
    if(rp==NULL)test_failed();
    cfgs++;
@@ -1728,6 +1740,20 @@ int test_repacketizer_api(void)
    if(opus_packet_pad(po,5,4)!=OPUS_BAD_ARG)test_failed();
    cfgs++;
    if(opus_multistream_packet_pad(po,5,4,1)!=OPUS_BAD_ARG)test_failed();
+   cfgs++;
+
+   /* 1-frame Code 3 packet, 0-byte frame, 1 byte of 0x00 padding (0 exts).
+      Unpadded Code 0 size = 1 byte; unpadded Code 3 size = 2 bytes. */
+   packet[0]=0xE3;
+   packet[1]=0x41;
+   packet[2]=0x01;
+   packet[3]=0x00;
+   /* pad == 0 with maxlen == Code 0 size (1). */
+   opus_repacketizer_init(rp);
+   if(opus_repacketizer_cat(rp, packet, 4)!=OPUS_OK)test_failed();
+   cfgs++;
+   ret=opus_repacketizer_out(rp, po, 1);
+   if(ret!=1)test_failed();
    cfgs++;
 
    fprintf(stdout,"    opus_repacketizer_cat ........................ OK.\n");

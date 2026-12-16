@@ -35,8 +35,8 @@
 #include <stdint.h>
 #include <math.h>
 #include <string.h>
-#include <assert.h>
 #include "opus_multistream.h"
+#include "opus_projection.h"
 #include "opus.h"
 #include "test_opus_common.h"
 
@@ -106,7 +106,7 @@ static int celt_ec_internal_error(void)
               1799,  1799,  1799,  1799, -9721
         };
         err = opus_multistream_encode(enc, pcm, 320, data, 2460);
-        assert(err > 0);
+        opus_test_assert(err > 0);
     }
     opus_multistream_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_MUSIC));
     opus_multistream_encoder_ctl(enc, OPUS_SET_VBR(0));
@@ -144,7 +144,7 @@ static int celt_ec_internal_error(void)
              -9510, -9510, -9510, -9510, -9510, -9510, -9510
         };
         err = opus_multistream_encode(enc, pcm, 160, data, 2460);
-        assert(err > 0);
+        opus_test_assert(err > 0);
     }
     opus_multistream_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_MUSIC));
     opus_multistream_encoder_ctl(enc, OPUS_SET_VBR(0));
@@ -182,7 +182,7 @@ static int celt_ec_internal_error(void)
              -9510, -9510, -9510, -9510, -9510, -9510, -9510
         };
         err = opus_multistream_encode(enc, pcm, 160, data, 2460);
-        assert(err > 0);
+        opus_test_assert(err > 0);
     }
     opus_multistream_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_MUSIC));
     opus_multistream_encoder_ctl(enc, OPUS_SET_VBR(0));
@@ -220,7 +220,7 @@ static int celt_ec_internal_error(void)
              -9510, -9510, -9510, -9510, -9510, -9510, -9510
         };
         err = opus_multistream_encode(enc, pcm, 160, data, 2460);
-        assert(err > 0);
+        opus_test_assert(err > 0);
     }
     opus_multistream_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_MUSIC));
     opus_multistream_encoder_ctl(enc, OPUS_SET_VBR(0));
@@ -256,7 +256,7 @@ static int celt_ec_internal_error(void)
               5632
         };
         err = opus_multistream_encode(enc, pcm, 160, data, 2460);
-        assert(err > 0);
+        opus_test_assert(err > 0);
     }
     opus_multistream_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_VOICE));
     opus_multistream_encoder_ctl(enc, OPUS_SET_VBR(0));
@@ -281,7 +281,7 @@ static int celt_ec_internal_error(void)
                  0,     0,  -256,   226
         };
         err = opus_multistream_encode(enc, pcm, 40, data, 2460);
-        assert(err > 0);
+        opus_test_assert(err > 0);
         /* returns -3 */
     }
     opus_multistream_encoder_destroy(enc);
@@ -334,7 +334,7 @@ static int mscbr_encode_fail10(void)
                  0
         };
         err = opus_multistream_encode(enc, pcm, 20, data, 627300);
-        assert(err > 0);
+        opus_test_assert(err > 0);
         /* returns -1 */
     }
     opus_multistream_encoder_destroy(enc);
@@ -384,7 +384,7 @@ static int mscbr_encode_fail(void)
                  0
         };
         err = opus_multistream_encode(enc, pcm, 20, data, 472320);
-        assert(err > 0);
+        opus_test_assert(err > 0);
         /* returns -1 */
     }
     opus_multistream_encoder_destroy(enc);
@@ -740,7 +740,7 @@ static int surround_analysis_uninit(void)
             -20992, 25859,  5372, 12040, 13307, -4355,-30213,    -9, -6019
         };
         err = opus_multistream_encode(enc, pcm, 960, data, 7380);
-        assert(err > 0);
+        opus_test_assert(err > 0);
     }
     opus_multistream_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_MUSIC));
     opus_multistream_encoder_ctl(enc, OPUS_SET_VBR(1));
@@ -885,7 +885,7 @@ static int surround_analysis_uninit(void)
         };
         err = opus_multistream_encode(enc, pcm, 1440, data, 7380);
         /* reads uninitialized data at src/opus_multistream_encoder.c:293 */
-        assert(err > 0);
+        opus_test_assert(err > 0);
     }
     opus_multistream_encoder_destroy(enc);
     return 0;
@@ -935,7 +935,7 @@ static int ec_enc_shrink_assert(void)
     opus_encoder_ctl(enc, OPUS_SET_PACKET_LOSS_PERC(6));
     opus_encoder_ctl(enc, OPUS_SET_BITRATE(6000));
     data_len = opus_encode(enc, pcm1, 960, data, 2000);
-    assert(data_len > 0);
+    opus_test_assert(data_len > 0);
 
     opus_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_VOICE));
     opus_encoder_ctl(enc, OPUS_SET_PREDICTION_DISABLED(1));
@@ -943,12 +943,12 @@ static int ec_enc_shrink_assert(void)
     opus_encoder_ctl(enc, OPUS_SET_INBAND_FEC(1));
     opus_encoder_ctl(enc, OPUS_SET_BITRATE(15600));
     data_len = opus_encode(enc, pcm2, 2880, data, 122);
-    assert(data_len > 0);
+    opus_test_assert(data_len > 0);
 
     opus_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_MUSIC));
     opus_encoder_ctl(enc, OPUS_SET_BITRATE(27000));
     data_len = opus_encode(enc, pcm3, 2880, data, 122); /* assertion failure */
-    assert(data_len > 0);
+    opus_test_assert(data_len > 0);
 
     opus_encoder_destroy(enc);
     return 0;
@@ -970,7 +970,7 @@ static int ec_enc_shrink_assert2(void)
     {
         static const short pcm[960] = { 0 };
         data_len = opus_encode(enc, pcm, 960, data, 2000);
-        assert(data_len > 0);
+        opus_test_assert(data_len > 0);
     }
     opus_encoder_ctl(enc, OPUS_SET_SIGNAL(OPUS_SIGNAL_MUSIC));
     {
@@ -980,7 +980,7 @@ static int ec_enc_shrink_assert2(void)
             -32768, -32768, 0, 0, -32768, -32768, 0, 0, -32768, -32768
         };
         data_len = opus_encode(enc, pcm, 480, data, 19);
-        assert(data_len > 0);
+        opus_test_assert(data_len > 0);
     }
     opus_encoder_destroy(enc);
     return 0;
@@ -1009,22 +1009,515 @@ static int silk_gain_assert(void)
     opus_encoder_ctl(enc, OPUS_SET_MAX_BANDWIDTH(OPUS_BANDWIDTH_NARROWBAND));
     opus_encoder_ctl(enc, OPUS_SET_BITRATE(6000));
     data_len = opus_encode(enc, pcm1, 160, data, 1000);
-    assert(data_len > 0);
+    opus_test_assert(data_len > 0);
 
     opus_encoder_ctl(enc, OPUS_SET_VBR(0));
     opus_encoder_ctl(enc, OPUS_SET_COMPLEXITY(0));
     opus_encoder_ctl(enc, OPUS_SET_MAX_BANDWIDTH(OPUS_BANDWIDTH_MEDIUMBAND));
     opus_encoder_ctl(enc, OPUS_SET_BITRATE(2867));
     data_len = opus_encode(enc, pcm2, 960, data, 1000);
-    assert(data_len > 0);
+    opus_test_assert(data_len > 0);
 
     opus_encoder_destroy(enc);
     return 0;
 }
 
+#ifndef DISABLE_FLOAT_API
+int analysis_overflow(void)
+{
+    OpusEncoder *enc;
+    int err;
+    unsigned char data[200];
+    int data_len;
+    static const float pcm[320*2] = { 1e9, 1e9 };
+
+    enc = opus_encoder_create(16000, 2, OPUS_APPLICATION_AUDIO, &err);
+    opus_encoder_ctl(enc, OPUS_SET_COMPLEXITY(10));
+    data_len = opus_encode_float(enc, pcm, 320, data, 200);
+    opus_test_assert(data_len > 0 && data_len <= 200);
+    opus_encoder_destroy(enc);
+    return 0;
+}
+
+int projection_overflow2(void)
+{
+    OpusProjectionEncoder *enc;
+    int err;
+    unsigned char data[480];
+    int data_len;
+    int streams;
+    int coupled_streams;
+    static const float pcm[30*9] =
+    {
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,
+        2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34, 2e34,    0, -8e9
+    };
+
+    enc = opus_projection_ambisonics_encoder_create(12000, 9, 3, &streams,
+        &coupled_streams, OPUS_APPLICATION_RESTRICTED_LOWDELAY, &err);
+    data_len = opus_projection_encode_float(enc, pcm, 30, data, 480);
+    opus_test_assert(data_len > 0 && data_len <= 480);
+    opus_projection_encoder_destroy(enc);
+    return 0;
+}
+
+int projection_overflow3(void)
+{
+   OpusProjectionEncoder *enc;
+   int err;
+   int i;
+   int data_len;
+   int streams;
+   int coupled_streams;
+   float pcm[60*4];
+   unsigned char data[500];
+
+   enc = opus_projection_ambisonics_encoder_create(24000, 4, 3, &streams,
+       &coupled_streams, OPUS_APPLICATION_AUDIO, &err);
+
+   for (i = 0; i < 60*4; ++i)
+       pcm[i] = -1e38;
+   data_len = opus_projection_encode_float(enc, pcm, 60, data, 500);
+   opus_test_assert(data_len >= 5 && data_len <= 500);
+
+   for (i = 0; i < 60*4; ++i)
+       pcm[i] = 1e38;
+   data_len = opus_projection_encode_float(enc, pcm, 60, data, 500);
+   opus_test_assert(data_len >= 5 && data_len <= 500);
+
+   opus_projection_encoder_destroy(enc);
+   return 0;
+}
+#endif
+
+int projection_overflow(void)
+{
+    OpusProjectionEncoder *enc;
+    int err;
+    unsigned char data[10000];
+    int data_len;
+    int streams;
+    int coupled_streams;
+    static const short pcm[1920*36] =
+    {
+     -6426, -6426, -6426, -6426, -7962, 20498,  -245, -5637,  5969,
+      2571,  2595, 11786,-32768,  -246,   255,-20446, -2828, -2828,
+         0,-32453, 32659,-11334,-21846,-21846,-21846, 12000, 25563,
+     30307,-32583, -3829,-31489, -1025, 20969,  2839, 25406, 25443,
+     25421,  3921,-18169,-32768,     0,   203, -2289,    -1, 32767,
+     -8449, 16384, 16384, 20852,   222,  5952, 29760,  4096,   116,
+      4096,  2560,   736,  2872,  2781,  1802,-32758,-32640,-32640,
+    -32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,
+    -32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,
+    -32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,
+    -32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,
+    -32640,-32640,-32640,-32640,  8970,-22006, 12000, 31097, 31353,
+     31097, 31097, 31097, 31097, 31097, 31097, 31097, 31097, 31097,
+     31097, 31097, 31097, 31097, 31097, 31097, 31097, 31097, 31097,
+     31097, 31097, 31097, 31097, 31097, 31097, 31097, 31097, 31097,
+     31097,-29831, -2973,-21846,-21821,-21846, 12000,     0,   255,
+     29712,     0, 12340, -8181, 20482, -5365,  2570, 32519,  -514,
+    -17793,-21805,-18077,-22005, -9373,-21846, -8064,-21970,-21898,
+       -16,  -124, -5637,  5969, 24587, 24655, 26703, 18767, 20303,
+     20303, 20303, 20559, 20303, -5041,   176, -2896, -5873,    21
+    };
+
+    enc = opus_projection_ambisonics_encoder_create(96000, 36, 3, &streams,
+        &coupled_streams, OPUS_APPLICATION_AUDIO, &err);
+#ifndef ENABLE_QEXT
+    opus_test_assert(err == OPUS_BAD_ARG);
+    return 0;
+#endif
+    opus_projection_encoder_ctl(enc, OPUS_SET_QEXT(1));
+    data_len = opus_projection_encode(enc, pcm, 1920, data, 10000);
+    opus_test_assert(data_len > 0 && data_len <= 10000);
+    opus_projection_encoder_destroy(enc);
+    return 0;
+}
+
+
+#ifdef ENABLE_QEXT
+int projection_overflow4(void)
+{
+    OpusProjectionEncoder *enc;
+    int err;
+    unsigned char data[1000];
+    int data_len;
+    int streams;
+    int coupled_streams;
+    static const short pcm[480*36] =
+    {
+          5760, -3050,   -25,     1, -6144,-32583,-32640,-32641,-32640,
+        -32640,-30080,-32640,-32640,-32384,-32640,-32640,-32640,-32640,
+        -32640,-21984,-15446,-32640,-32640,-32513,-32640,-18048,  2944,
+        -26624,    -1, 32767,-15105, 12031,     0, 32639, -2593,    16,
+         -8182,  3858,  3855,  3855,  3855,  3855,  3855,     0,     0,
+          3855,  3855,  3855,  3855,   176, 32512,   176,  4608, 32732,
+            -1,  8704, -2896, -2828,   244, 15104,-27775,-18049,  2944,
+        -26624,    -1, -7937, -9426, 25443,-18058,  2944, 27648,   204,
+         -2289, -1025, 32767, -8449, 16384, 13312, 20852,   -34,    64,
+         29760,  4096,   116,  4096,  2560,   736,  2896,  2781, 25610,
+        -32717,  8970,-22006, 12000, 31097, 31097, 31157, 25465,  8291,
+        -21846,-21821, -6742, 12000,     0, 32767,  -514, 20320, 20320,
+         20328, 20297,-32640,-32640,-21075,-21111,-13139,-32640,-32640,
+        -32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,-27520,
+        -32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,-32640,
+        -32640,-32640,-32640,-32640,-32640,-32640,-32513,-32640,-18048
+    };
+
+    enc = opus_projection_ambisonics_encoder_create(96000, 36, 3, &streams,
+        &coupled_streams, OPUS_APPLICATION_AUDIO, &err);
+    opus_projection_encoder_ctl(enc, OPUS_SET_QEXT(1));
+    opus_projection_encoder_ctl(enc, OPUS_SET_BITRATE(256000));
+    data_len = opus_projection_encode(enc, pcm, 480, data, 1000);
+    opus_test_assert(data_len > 0 && data_len <= 1000);
+
+    opus_projection_encoder_destroy(enc);
+    return 0;
+}
+
+int projection_overflow5(void)
+{
+    OpusProjectionEncoder *enc;
+    int err;
+    unsigned char data[3845];
+    int data_len;
+    int streams;
+    int coupled_streams;
+    static const short pcm[480*36] =
+    {
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,    -1, -1793,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     1,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0, 20560, 20560, 20560, 20560, 20560,
+         20560, 20608, 20608, 20560, 20560, 20560, 20560, 20560,  -176,
+           255,  4096,  2896,     0, -2896, -4095, -2896, -4865, 20560,
+            11, 27920,    11,-20480,   244,-20240, -3852, -2896,     0,
+          2896,  4104,  2896, -3072,-13056, -2896,     0,  2896,  4096,
+          2896,-16896, -2896,     0,    64,     0,  6736,  4096,  2896,
+             0, -2896, -4096, -2896,     0,  2896,  4106,  2896,     0,
+         -2896, -4096, -2896,     0,  2896, -3436, 20496,    11,-20480,
+           244, 20496,    11,  4363, 20496,    11,-20480,   244,   240,
+        -20240, -3340,   247, 20496,    11,-20480,   244, 20527,  2896,
+         25600,  2816, -6145,    -1, -4096, -2896,-20240,   244, 20480,
+            11, 20496,    11,-20480,     1, 20735, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20563, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560,-32688, 20560, 20560, 20560,
+         20560, 20560, 20560, 20608, 20560, 20560, 20560, 20608,    80,
+         20608, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20484,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20608, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20675, 20560, 20560, 20560,
+         20560, 20608, 20560,-31408,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-32635,-31233,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 32592, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20568,
+         20560, 20560, 20560, -8832, 20560, 20560, 20560, 20560, 20560,
+         20560,-32688, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20304, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,-21936,
+         20560, 20560, 20560, 20560, 20560,-32688, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20727, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560,  1872, 20560,
+         20560, 20560, 20560, 20560, 31056, 20560, 20560, 20560,-32688,
+         20560, 20539, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20608, 20560, 20560, 20560,-32688,  -176, 20608,
+         20560, 20560, 20496, 20560, 20608, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560,-32688, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20608, 20560, 20560, 20608, 20560, 20560, 20560,
+         20560, 20560, 20560, 20608, 20560, 20560, 20560, 20560, 20608,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560,-32688, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20735, 20560, 20560,
+         20608, 20560, 20560, 20512, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20656, 20560, 20560, 20560, 20560,
+         20608, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20608, 20560, 20560, 20560, 20560, 20560, 20608, 20560, 20560,
+         20560, 20608, 20560, 20608, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560,-32688, 20560, 20560,
+         20560, 20560, 20560, 20560, 20608, 20560, 20560, 20560, 20560,
+         20560, 20560, 20608, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+          2640,-32688,     1, 20480, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20608, 13108, 12345, 14645, 13106,
+         20608, 20560, 20560, 20608, 20560, 20560, 20608, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20608, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, -5398, -5398, -5398, -5398, -5398, -5398, -5398,
+         -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398,
+         -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398,
+         -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398,
+         -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398, -5398,
+         -5398, 20560, 20608, 20560, 20608, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20608, 20608, 20560,  -176, 20561, 20560, 20560, 20560, 20560,
+         20560, 20560, 20509, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560,-32688, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560,-12208, 20560,   336, 20560,
+         20560, 20560, 20560, 16464, 20560,-32688, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, -2224, 20560, 20560, 20560,    80,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,     0,     0,
+             0,     0,     0,     0,     0,     0,     0,-31488,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355, 20560, 20560, 20560, 20560,-32688, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20561,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560,-32688, 20560, 20560, 20560,-32688, 20560,
+         20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560,-32688, 20560, 20560, 20560,
+         20560, 20560, 20560, 20560, 20560, 20608, 20560, 20560, 20560,
+         20560, 20560,-31408,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,
+        -31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355,-31355
+    };
+
+    enc = opus_projection_ambisonics_encoder_create(96000, 36, 3, &streams,
+        &coupled_streams, OPUS_APPLICATION_AUDIO, &err);
+    opus_projection_encoder_ctl(enc, OPUS_SET_FORCE_CHANNELS(1));
+    opus_projection_encoder_ctl(enc, OPUS_SET_QEXT(1));
+    data_len = opus_projection_encode(enc, pcm, 480, data, sizeof(data));
+    opus_test_assert(data_len > 0 && data_len <= (int)sizeof(data));
+    opus_projection_encoder_destroy(enc);
+    return 0;
+}
+
+int qext_repacketize_fail(void)
+{
+    OpusEncoder *enc;
+    int err;
+    unsigned char data[9000];
+    int data_len;
+    static const short pcm[960] =
+        { -20454, -7680,-12281,  -250, -1809,-22758,-22784,-20480,     3 };
+
+    enc = opus_encoder_create(16000, 1, OPUS_APPLICATION_VOIP, &err);
+    opus_encoder_ctl(enc, OPUS_SET_VBR(0));
+    opus_encoder_ctl(enc, OPUS_SET_QEXT(1));
+    opus_encoder_ctl(enc, OPUS_SET_BITRATE(OPUS_BITRATE_MAX));
+    data_len = opus_encode(enc, pcm, 960, data, 9000);
+    /* returns OPUS_INTERNAL_ERROR (-3) */
+    opus_test_assert(data_len > 0 && data_len <= 9000);
+    opus_encoder_destroy(enc);
+    return 0;
+}
+
+int qext_stereo_overflow(void)
+{
+    OpusEncoder *enc;
+    int err;
+    unsigned char data[2000];
+    int data_len;
+    int i;
+    static short pcm[11520*2];
+
+    for (i = 0; i < 11520*2; ++i)
+        pcm[i] = 32767;
+    enc = opus_encoder_create(96000, 2, OPUS_APPLICATION_RESTRICTED_LOWDELAY, &err);
+    data_len = opus_encode(enc, pcm, 11520, data, 2000);
+    opus_test_assert(data_len > 0 && data_len <= 2000);
+    opus_encoder_destroy(enc);
+    return 0;
+}
+
+
+#ifdef ENABLE_DRED
+int qext_dred_combination(void)
+{
+    OpusMSEncoder *enc;
+    OpusEncoder *stream_enc;
+    int err;
+    unsigned char data[2560];
+    int data_len;
+    int streams;
+    int coupled_streams;
+    unsigned char mapping[5];
+    static const short pcm[320*5] =
+    {
+             0,     1, 15934,  -128,  -194,     0,     0,  1000,     0,
+        -22758, 15872,    16,     0,  1000,     0,-22758, 15872, -2304,
+         -2057, -2057, -2057, -2057, -2057, -2057, -2057
+    };
+
+    enc = opus_multistream_surround_encoder_create(16000, 5, 1, &streams,
+        &coupled_streams, mapping, OPUS_APPLICATION_VOIP, &err);
+    opus_multistream_encoder_ctl(enc, OPUS_SET_COMPLEXITY(3));
+    opus_multistream_encoder_ctl(enc, OPUS_SET_PACKET_LOSS_PERC(12));
+    opus_multistream_encoder_ctl(enc, OPUS_SET_QEXT(1));
+    opus_multistream_encoder_ctl(enc, OPUS_MULTISTREAM_GET_ENCODER_STATE(0, &stream_enc));
+    opus_encoder_ctl(stream_enc, OPUS_SET_DRED_DURATION(103));
+    opus_multistream_encoder_ctl(enc, OPUS_SET_BITRATE(755850));
+    data_len = opus_multistream_encode(enc, pcm, 320, data, 2560);
+    /* returns OPUS_BAD_ARG (-1) */
+    opus_test_assert(data_len > 0 && data_len <= 2560);
+    opus_multistream_encoder_destroy(enc);
+    return 0;
+}
+#endif
+#endif
+
+
+static int frame_size_select_overflow(void)
+{
+    /* GH-491: 200*new_size wraps to exactly equal Fs (8000) for this
+       frame_size, so every branch of frame_size_select()'s validity
+       check that used to rely on that multiplication was defeated,
+       letting an enormous frame_size straight through to a stack
+       allocation sized by it in opus_encode(). */
+    OpusEncoder *enc;
+    int err;
+    unsigned char data[2000];
+    short pcm[2];
+    int ret;
+
+    enc = opus_encoder_create(8000, 1, OPUS_APPLICATION_AUDIO, &err);
+    opus_test_assert(err == OPUS_OK);
+    ret = opus_encode(enc, pcm, 1073741864, data, sizeof(data));
+    opus_test_assert(ret == OPUS_BAD_ARG);
+    opus_encoder_destroy(enc);
+    return 0;
+}
+
+static int multiframe_large_buffer(void)
+{
+    /* The temporary buffer used to repacketize the frames of a 120-ms
+       packet used to be sized from the caller's buffer rather than from
+       the packet size cap. With a large buffer that was a large stack
+       allocation (and a pseudostack overflow), and with CBR and
+       OPUS_BITRATE_MAX the packet was padded to the whole buffer. */
+    OpusEncoder *enc;
+    int err, i;
+    static unsigned char data[100000];
+    static short pcm[5760*2];
+    int ret;
+
+    for (i = 0; i < 5760*2; ++i)
+        pcm[i] = (short)(8000*sin(i*.01) + 3000*sin(i*.0037));
+    enc = opus_encoder_create(48000, 2, OPUS_APPLICATION_AUDIO, &err);
+    opus_test_assert(err == OPUS_OK);
+    ret = opus_encode(enc, pcm, 5760, data, sizeof(data));
+    opus_test_assert(ret > 0 && ret <= 6*1276);
+    opus_encoder_ctl(enc, OPUS_SET_VBR(0));
+    opus_encoder_ctl(enc, OPUS_SET_BITRATE(OPUS_BITRATE_MAX));
+    ret = opus_encode(enc, pcm, 5760, data, sizeof(data));
+    opus_test_assert(ret > 0 && ret <= 6*1276);
+    opus_encoder_destroy(enc);
+    return 0;
+}
+
+/* Whether the encoder has a built-in projection matrix for this many
+   ambisonic channels. The highest order is a build-time option. */
+static int projection_order_built(int channels)
+{
+   return opus_projection_ambisonics_encoder_get_size(channels, 3) != 0;
+}
+
 void regression_test(void)
 {
    fprintf(stderr, "Running simple tests for bugs that have been fixed previously\n");
+   frame_size_select_overflow();
+   multiframe_large_buffer();
    celt_ec_internal_error();
    mscbr_encode_fail10();
    mscbr_encode_fail();
@@ -1032,4 +1525,24 @@ void regression_test(void)
    ec_enc_shrink_assert();
    ec_enc_shrink_assert2();
    silk_gain_assert();
+#ifndef DISABLE_FLOAT_API
+   analysis_overflow();
+   if (projection_order_built(9))
+      projection_overflow2();
+   projection_overflow3();
+#endif
+   if (projection_order_built(36))
+      projection_overflow();
+#ifdef ENABLE_QEXT
+   if (projection_order_built(36))
+   {
+      projection_overflow4();
+      projection_overflow5();
+   }
+   qext_repacketize_fail();
+   qext_stereo_overflow();
+#ifdef ENABLE_DRED
+   qext_dred_combination();
+#endif
+#endif
 }
