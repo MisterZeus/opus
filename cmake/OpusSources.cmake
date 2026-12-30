@@ -60,6 +60,8 @@ get_opus_sources(opus_custom_demo_SOURCES Makefile.am opus_custom_demo_sources)
 get_opus_sources(opus_compare_SOURCES Makefile.am opus_compare_sources)
 get_opus_sources(osce_compare_SOURCES Makefile.am osce_compare_sources)
 get_opus_sources(tests_test_opus_api_SOURCES Makefile.am test_opus_api_sources)
+get_opus_sources(tests_test_opus_decoder_gain_SOURCES Makefile.am
+                 test_opus_decoder_gain_sources)
 get_opus_sources(tests_test_opus_encode_SOURCES Makefile.am
                  test_opus_encode_sources)
 get_opus_sources(tests_test_opus_extensions_SOURCES Makefile.am

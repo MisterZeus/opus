@@ -172,6 +172,7 @@ noinst_PROGRAMS = celt/tests/test_unit_cwrs32 \
                   silk/tests/test_unit_LPC_inv_pred_gain \
                   tests/test_opus_api \
                   tests/test_opus_decode \
+                  tests/test_opus_decoder_gain \
                   tests/test_opus_dred \
                   tests/test_opus_encode \
                   tests/test_opus_extensions \
@@ -191,6 +192,7 @@ TESTS = celt/tests/test_unit_cwrs32 \
         silk/tests/test_unit_LPC_inv_pred_gain \
         tests/test_opus_api \
         tests/test_opus_decode \
+        tests/test_opus_decoder_gain \
         tests/test_opus_encode \
         tests/test_opus_extensions \
         tests/test_opus_padding \
@@ -224,6 +226,10 @@ tests_test_opus_encode_LDADD = libopus.la $(LIBM)
 
 tests_test_opus_decode_SOURCES = tests/test_opus_decode.c tests/test_opus_common.h
 tests_test_opus_decode_LDADD = libopus.la $(LIBM)
+
+tests_test_opus_decoder_gain_SOURCES = tests/test_opus_decoder_gain.c tests/test_opus_common.h
+tests_test_opus_decoder_gain_CPPFLAGS = $(AM_CPPFLAGS) -DTEST_DATA_DIR='"$(abs_top_srcdir)/tests/data"'
+tests_test_opus_decoder_gain_LDADD = libopus.la $(LIBM)
 
 tests_test_opus_padding_SOURCES = tests/test_opus_padding.c tests/test_opus_common.h
 tests_test_opus_padding_LDADD = libopus.la $(LIBM)
@@ -389,6 +395,7 @@ EXTRA_DIST = opus.pc.in \
              silk/tests/meson.build \
              src/meson.build \
              tests/meson.build \
+             tests/data/decoder_gain.wav \
              doc/meson.build \
              tests/run_vectors.sh \
              tests/dred_vectors.sh \
