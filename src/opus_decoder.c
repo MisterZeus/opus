@@ -297,6 +297,7 @@ static int opus_decode_frame(OpusDecoder *st, const unsigned char *data,
    const celt_coef *window;
    opus_uint32 redundant_rng = 0;
    int celt_accum;
+   const int decode_gain = st->decode_gain;
    ALLOC_STACK;
 
    silk_dec = (char*)st+st->silk_dec_offset;
@@ -387,7 +388,10 @@ static int opus_decode_frame(OpusDecoder *st, const unsigned char *data,
    if (transition && mode == MODE_CELT_ONLY)
    {
       pcm_transition = pcm_transition_celt;
+      /* The gain gets applied to the blended output below. */
+      st->decode_gain = 0;
       opus_decode_frame(st, NULL, 0, pcm_transition, IMIN(F5, audiosize), 0 ARG_QEXT(NULL));
+      st->decode_gain = decode_gain;
    }
    if (audiosize > frame_size)
    {
@@ -550,7 +554,10 @@ static int opus_decode_frame(OpusDecoder *st, const unsigned char *data,
    if (transition && mode != MODE_CELT_ONLY)
    {
       pcm_transition = pcm_transition_silk;
+      /* The gain gets applied to the blended output below. */
+      st->decode_gain = 0;
       opus_decode_frame(st, NULL, 0, pcm_transition, IMIN(F5, audiosize), 0 ARG_QEXT(NULL));
+      st->decode_gain = decode_gain;
    }
 
 
